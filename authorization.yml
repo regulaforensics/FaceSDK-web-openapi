@@ -1,0 +1,78 @@
+openapi: 3.0.4
+
+paths:
+  /login:
+    parameters:
+      - $ref: "./common.yml#/components/parameters/x-request"
+    post:
+      description: "Exchanges a customer-signed JWT for an access token."
+      tags:
+        - authorization
+      summary: "Get an access token"
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        200:
+          description: "The customer token is valid; access token information is returned."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        400:
+          description: "The token is invalid or authentication failed."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginError"
+
+components:
+  schemas:
+    LoginRequest:
+      title: "LoginRequest"
+      type: object
+      required:
+        - token
+      properties:
+        token:
+          description: "Customer-signed JWT."
+          type: string
+
+    LoginResponse:
+      title: "LoginResponse"
+      type: object
+      required:
+        - access_token
+        - refresh_token
+        - token_type
+        - expires_at
+        - issued_at
+      properties:
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+          nullable: true
+        token_type:
+          type: string
+          example: bearer
+        expires_at:
+          type: string
+          format: date-time
+        issued_at:
+          type: string
+          format: date-time
+
+    LoginError:
+      title: "LoginError"
+      type: object
+      required:
+        - detail
+      properties:
+        detail:
+          type: string
+          example: "Invalid key"
