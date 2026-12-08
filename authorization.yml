@@ -1,7 +1,7 @@
 openapi: 3.0.4
 
 paths:
-  /login:
+  /v1/auth/login:
     parameters:
       - $ref: "./common.yml#/components/parameters/x-request"
     post:
