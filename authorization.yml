@@ -2,8 +2,6 @@ openapi: 3.0.4
 
 paths:
   /v1/auth/login:
-    parameters:
-      - $ref: "./common.yml#/components/parameters/x-request"
     post:
       description: "Exchanges a customer-signed JWT for an access token."
       tags:
