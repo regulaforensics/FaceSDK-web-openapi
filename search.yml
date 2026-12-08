@@ -36,6 +36,8 @@ paths:
                 $ref: "#/components/schemas/SearchPerson"
         400:
           $ref: "./identification.yml#/components/responses/SearchBadParamsException"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
 
 components:
   schemas:

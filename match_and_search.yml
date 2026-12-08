@@ -23,6 +23,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/MatchAndSearchResponse"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         403:
           $ref: "./common.yml#/components/responses/BadLicense"
 

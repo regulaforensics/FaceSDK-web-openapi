@@ -32,6 +32,12 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/OperationLog"
+    AuthenticationFailed:
+      description: "The token is invalid or authentication failed."
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/LoginError"
 
   schemas:
     ProcessParam:
@@ -699,3 +705,13 @@ components:
         env:
           type: string
           description: "A label used to differentiate transactions by development stages."
+
+    LoginError:
+      title: "LoginError"
+      type: object
+      required:
+        - detail
+      properties:
+        detail:
+          type: string
+          example: "Invalid key"

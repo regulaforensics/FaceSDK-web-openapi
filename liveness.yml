@@ -40,6 +40,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TransactionInfo"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
     delete:
       parameters:
         - in: query
@@ -61,6 +63,8 @@ paths:
       responses:
         204:
           $ref: "#/components/responses/SuccessEmpty"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
 
 components:
   schemas:

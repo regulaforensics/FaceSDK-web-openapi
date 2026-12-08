@@ -34,6 +34,9 @@ x-tagGroups:
   - name: Requests
     tags:
       - healthcheck
+  - name: Authorization
+    tags:
+      - authorization
 
 servers:
   - url: https://faceapi.regulaforensics.com/
@@ -75,3 +78,5 @@ paths:
     $ref: "./healthcheck.yml#/paths/~1healthz"
   /api/readyz:
     $ref: "./healthcheck.yml#/paths/~1readyz"
+  /api/v1/auth/login:
+    $ref: "./authorization.yml#/paths/~1v1~1auth~1login"

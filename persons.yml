@@ -18,6 +18,8 @@ paths:
       responses:
         201:
           $ref: "#/components/responses/SuccessPerson"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
 
@@ -35,6 +37,8 @@ paths:
           $ref: "#/components/responses/SuccessPerson"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: '#/components/responses/PersonNotFound'
     put:
@@ -54,6 +58,8 @@ paths:
           $ref: "#/components/responses/SuccessEmpty"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: '#/components/responses/PersonNotFound'
     delete:
@@ -66,6 +72,8 @@ paths:
           $ref: "#/components/responses/SuccessEmpty"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: "#/components/responses/PersonNotFound"
 
@@ -90,6 +98,8 @@ paths:
                 $ref: "#/components/schemas/ImagePage"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: "#/components/responses/PersonNotFound"
     post:
@@ -104,7 +114,6 @@ paths:
           application/json:
             schema:
               $ref: "./identification.yml#/components/schemas/AddImageToPersonRequest"
-
       responses:
         200:
           description: "Successful operation; return image ID."
@@ -114,6 +123,8 @@ paths:
                 $ref: "./identification.yml#/components/schemas/AddImageToPersonResponse"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: "#/components/responses/PersonNotFound"
 
@@ -133,6 +144,8 @@ paths:
           $ref: "#/components/responses/PersonNotFound"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         200:
           description: "Successful operation, return image."
           content:
@@ -152,6 +165,8 @@ paths:
           $ref: "#/components/responses/SuccessEmpty"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           description: "Person with the personId or image with the imageId is not found."
           content:
@@ -180,6 +195,8 @@ paths:
                 $ref: "./identification.yml#/components/schemas/GroupPage"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: "#/components/responses/PersonNotFound"
 

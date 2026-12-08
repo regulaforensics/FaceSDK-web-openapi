@@ -35,6 +35,8 @@ So, if there are two images each of which has two faces in them, the parameters 
             application/json:
               schema:
                 $ref: "#/components/schemas/MatchResponse"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         403:
           $ref: "./common.yml#/components/responses/BadLicense"
 
