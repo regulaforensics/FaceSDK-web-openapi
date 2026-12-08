@@ -22,11 +22,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/LoginResponse"
         400:
-          description: "The token is invalid or authentication failed."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/LoginError"
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
 
 components:
   schemas:
@@ -64,13 +60,3 @@ components:
         issued_at:
           type: string
           format: date-time
-
-    LoginError:
-      title: "LoginError"
-      type: object
-      required:
-        - detail
-      properties:
-        detail:
-          type: string
-          example: "Invalid key"

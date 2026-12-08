@@ -37,6 +37,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DetectResponse"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         403:
           $ref: "./common.yml#/components/responses/BadLicense"
 

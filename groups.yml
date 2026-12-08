@@ -21,6 +21,8 @@ paths:
                 $ref: "./identification.yml#/components/schemas/GroupPage"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
     post:
       tags:
         - group
@@ -38,6 +40,8 @@ paths:
           $ref: "#/components/responses/SuccessGroup"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
 
   /groups/{groupId}:
     parameters:
@@ -53,6 +57,8 @@ paths:
           $ref: "#/components/responses/SuccessGroup"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: "#/components/responses/GroupNotFound"
     put:
@@ -72,6 +78,8 @@ paths:
           $ref: "#/components/responses/SuccessEmpty"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: "#/components/responses/GroupNotFound"
     delete:
@@ -82,6 +90,8 @@ paths:
       responses:
         204:
           $ref: "#/components/responses/SuccessEmpty"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: "#/components/responses/GroupNotFound"
 
@@ -98,15 +108,17 @@ paths:
         - $ref: "./common.yml#/components/parameters/page"
         - $ref: "./common.yml#/components/parameters/size"
       responses:
-        "200":
+        200:
           description: "Successful operation, return all persons."
           content:
             application/json:
               schema:
                 $ref: "./identification.yml#/components/schemas/PersonsPage"
-        "400":
+        400:
           $ref: "./common.yml#/components/responses/BadRequest"
-        "404":
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
+        404:
           description: "Group with the groupId or persons with the personIds are not found."
           content:
             application/json:
@@ -129,6 +141,8 @@ paths:
           $ref: "#/components/responses/SuccessEmpty"
         400:
           $ref: "./common.yml#/components/responses/BadRequest"
+        401:
+          $ref: "./common.yml#/components/responses/AuthenticationFailed"
         404:
           $ref: "#/components/responses/GroupNotFound"
 
